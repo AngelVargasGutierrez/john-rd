@@ -129,20 +129,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bk h3{display:flex;align-items:center;gap:12px;font:400 1.5rem var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 16px}
 .bk h3:not(:first-child){margin-top:26px}
 .bk h3 i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);font:800 .85rem var(--body);font-style:normal}
-.svcs{display:grid;gap:10px}
-.sg{font:800 .7rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
-.sc{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:54px;padding:10px 18px;border-radius:16px;border:2px solid rgba(243,240,233,.14);background:transparent;text-align:left;transition:.2s}
-.sc:hover{border-color:rgba(243,240,233,.45)}
-.sc[aria-pressed=true]{border-color:var(--red);background:rgba(206,17,38,.16)}
-.sc span{font-weight:700}
-.sc b{font-weight:800;white-space:nowrap}
-.sc::after{content:"";width:22px;height:22px;border-radius:50%;border:2px solid rgba(243,240,233,.35);flex:none;order:3;transition:.2s}
-.sc[aria-pressed=true]::after{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/70% no-repeat;border-color:var(--red)}
-.ppl{display:flex;align-items:center;gap:14px}
-.ppl button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(243,240,233,.4);background:transparent;font:800 1.4rem var(--body);transition:.2s}
-.ppl button:hover{border-color:var(--red);background:var(--red)}
-.ppl b{font:400 2.6rem var(--display);min-width:1.4ch;text-align:center}
-.ppl span{color:var(--muted)}
+.pc{border:1px solid rgba(243,240,233,.16);border-radius:20px;padding:16px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+.pc.bad{border-color:#ff5a6a}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ph b{font:400 1.25rem var(--display);text-transform:uppercase;letter-spacing:.04em}
+.ph button{border:0;background:none;color:var(--muted);font:700 .82rem var(--body);text-decoration:underline;padding:6px}
+.ph button:hover{color:#ff8a96}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.sg{flex-basis:100%;font:800 .66rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.sc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid rgba(243,240,233,.2);background:transparent;font:700 .9rem var(--body);transition:.2s}
+.sc:hover{border-color:rgba(243,240,233,.55)}
+.sc small{font:800 .78rem var(--body);opacity:.7}
+.sc[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.sc[aria-pressed=true] small{opacity:1}
+.add{width:100%;min-height:50px;border-radius:16px;border:2px dashed rgba(243,240,233,.3);background:transparent;font:800 .85rem var(--body);letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.add:hover:not(:disabled){border-color:var(--red);color:#fff;background:rgba(206,17,38,.12)}
+.add:disabled{opacity:.4;cursor:not-allowed}
 .book label{display:block;font:800 .8rem var(--body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:#d8d5cd}
 .book input{width:100%;min-height:50px;padding:10px 16px;border-radius:14px;border:2px solid rgba(243,240,233,.16);background:#0a0a0d;color:var(--paper);font:inherit;color-scheme:dark}
 .book input:focus{outline:0;border-color:var(--neon)}
@@ -270,22 +272,21 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="sec-p">Cortes, barba y un trato especial para los más chicos.</p>
     <form class="book" id="book" novalidate>
       <div class="bk">
-        <h3><i>1</i>¿Qué te vas a hacer?</h3>
-        <div class="svcs" id="svcs"></div>
-        <h3><i>2</i>¿Cuántas personas?</h3>
-        <div class="ppl"><button type="button" id="pm" aria-label="Una persona menos">&minus;</button><b id="pn" aria-live="polite">1</b><button type="button" id="pp" aria-label="Una persona más">+</button><span id="pl">persona</span></div>
+        <h3><i>1</i>¿Quién viene y qué se hace?</h3>
+        <div id="ppl"></div>
+        <button type="button" class="add" id="addp">+ Agregar otra persona</button>
         <p class="note" style="margin-top:14px">Precios de ejemplo: se reemplazan por los reales de la barbería.</p>
       </div>
       <div class="bk">
-        <h3><i>3</i>Tus datos</h3>
+        <h3><i>2</i>Tus datos</h3>
         <div class="f"><label for="bn">Nombre completo</label><input id="bn" autocomplete="name" placeholder="Juan Pérez"><div class="err">Escribe tu nombre completo.</div></div>
         <div class="f"><label for="bt">Teléfono</label><input id="bt" type="tel" autocomplete="tel" placeholder="999 999 999"><div class="err">Escribe un teléfono de al menos 7 dígitos.</div></div>
-        <h3><i>4</i>Día y hora</h3>
+        <h3><i>3</i>Día y hora</h3>
         <div class="f"><label for="bd">Fecha</label><input id="bd" type="date"><div class="err">Elige un día de lunes a sábado.</div></div>
         <p class="avail" id="avail" aria-live="polite">Elige un día para ver los horarios que nos quedan disponibles.</p>
         <div class="f"><div class="slots" id="slots" role="group" aria-label="Horarios disponibles"></div><div class="err">Elige una hora.</div></div>
         <div class="sum" id="sum"></div>
-        <div class="err" id="svcErr" style="margin-bottom:10px">Elige al menos un servicio.</div>
+        <div class="err" id="svcErr" style="margin-bottom:10px">Elige al menos un servicio para cada persona.</div>
         <button class="btn red" type="submit" style="width:100%;justify-content:center">Apartar cita por WhatsApp</button>
         <div class="ok" id="ok" role="status">Se abrió WhatsApp con tu cita. Si no se abrió, <a id="wal" target="_blank" rel="noopener">ábrelo aquí</a>.</div>
       </div>
@@ -533,60 +534,71 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 }
 
 
-/* ---------- reserva: servicios, personas, día y hora ---------- */
+/* ---------- reserva: cada persona con sus servicios, día y hora ---------- */
 {
   const $ = s => document.querySelector(s);
   const SV = [
     ['Cortes', [['deg', 'Degradado (fade)', 30], ['cla', 'Corte clásico', 25], ['moh', 'Mohawk fade', 35]]],
     ['Barba', [['bar', 'Perfilado de barba', 15], ['bto', 'Barba con toalla caliente', 25]]],
-    ['Combos', [['cb1', 'Corte + barba', 40], ['cb2', 'Papá e hijo (2 personas)', 50]]],
+    ['Combo', [['cb1', 'Corte + barba', 40]]],
     ['Niños', [['nin', 'Corte para niños', 20], ['pri', 'Primer corte', 20]]]
   ];
   const NAME = {}, PRICE = {}; SV.forEach(([, l]) => l.forEach(([id, n, p]) => { NAME[id] = n; PRICE[id] = p; }));
-  const sel = new Set(); let people = 1, hour = '';
-  const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; // cada turno dura 1 hora; cierre 20:00
-  const box = $('#svcs');
-  SV.forEach(([g, l]) => {
-    box.insertAdjacentHTML('beforeend', `<p class="sg">${g}</p>`);
-    l.forEach(([id, n, p]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'sc'; b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = `<span>${n}</span><b>S/ ${p}</b>`;
-      b.onclick = () => { sel.has(id) ? sel.delete(id) : sel.add(id); b.setAttribute('aria-pressed', sel.has(id)); $('#svcErr').classList.remove('bad'); upd(); };
-      box.appendChild(b);
-    });
-  });
+  const MAXP = 4, P = [new Set()]; let hour = '';
+  const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; // cada persona ocupa 1 hora; cierre 20:00
   const pad = h => String(h).padStart(2, '0') + ':00';
   const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const d = $('#bd'), today = new Date(); d.min = iso(today); const mx = new Date(); mx.setDate(mx.getDate() + 60); d.max = iso(mx);
   const taken = date => { try { return (JSON.parse(localStorage.getItem('jhonrd_citas') || '[]')).filter(c => c.fecha === date).map(c => c.hora); } catch (e) { return []; } };
   const dayName = v => new Date(v + 'T00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const personTotal = s => [...s].reduce((a, i) => a + PRICE[i], 0);
+
+  function people() {
+    const box = $('#ppl'); box.innerHTML = '';
+    P.forEach((set, i) => {
+      const c = document.createElement('div'); c.className = 'pc';
+      c.innerHTML = `<div class="ph"><b>Persona ${i + 1}${i === 0 ? ' (tú)' : ''}</b>${P.length > 1 ? '<button type="button" aria-label="Quitar a la persona ' + (i + 1) + '">Quitar</button>' : ''}</div><div class="chips2"></div>`;
+      const ch = c.querySelector('.chips2');
+      SV.forEach(([g, l]) => {
+        ch.insertAdjacentHTML('beforeend', `<p class="sg">${g}</p>`);
+        l.forEach(([id, n, p]) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'sc'; b.setAttribute('aria-pressed', set.has(id));
+          b.innerHTML = `${n} <small>S/ ${p}</small>`;
+          b.onclick = () => { set.has(id) ? set.delete(id) : set.add(id); b.setAttribute('aria-pressed', set.has(id)); c.classList.remove('bad'); $('#svcErr').classList.remove('bad'); upd(); };
+          ch.appendChild(b);
+        });
+      });
+      const q = c.querySelector('.ph button'); if (q) q.onclick = () => { P.splice(i, 1); people(); slots(); upd(); };
+      box.appendChild(c);
+    });
+    $('#addp').disabled = P.length >= MAXP;
+  }
+  $('#addp').onclick = () => { if (P.length < MAXP) { P.push(new Set()); people(); slots(); upd(); } };
+
   function slots() {
-    const wrap = $('#slots'), av = $('#avail'); wrap.innerHTML = ''; hour = ''; av.classList.remove('none');
+    const wrap = $('#slots'), av = $('#avail'), n = P.length; wrap.innerHTML = ''; hour = ''; av.classList.remove('none');
     if (!d.value) { av.textContent = 'Elige un día para ver los horarios que nos quedan disponibles.'; return; }
     const wd = new Date(d.value + 'T00:00').getDay();
     if (wd === 0) { av.classList.add('none'); av.textContent = 'Los domingos no atendemos. Elige otro día.'; return; }
     const now = new Date(), t = taken(d.value), isToday = d.value === iso(now);
     const free = HOURS.filter(h => !t.includes(pad(h)) && !(isToday && h <= now.getHours()));
-    const starts = free.filter(h => Array.from({ length: people }, (_, k) => h + k).every(x => free.includes(x)));
+    const starts = free.filter(h => Array.from({ length: n }, (_, k) => h + k).every(x => free.includes(x)));
     if (!starts.length) {
       av.classList.add('none');
-      av.textContent = free.length ? `Ese día quedan ${free.length} horario(s) sueltos, pero no alcanzan para ${people} personas seguidas. Prueba con otro día.` : 'Ese día ya no nos quedan horarios. Prueba con otro día.';
+      av.textContent = free.length ? `Ese día solo quedan ${free.length} horario(s) sueltos y no alcanzan para ${n} personas seguidas. Prueba con otro día.` : 'Ese día ya no nos quedan horarios. Prueba con otro día.';
       return;
     }
     av.textContent = `Horarios que nos quedan disponibles el ${dayName(d.value)}: ${starts.length}.`;
     starts.forEach(h => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = people > 1 ? `${pad(h)} – ${pad(h + people)}` : pad(h);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = n > 1 ? `${pad(h)} – ${pad(h + n)}` : pad(h);
       b.onclick = () => { wrap.querySelectorAll('.slot').forEach(s => s.classList.remove('on')); b.classList.add('on'); hour = pad(h); wrap.closest('.f').classList.remove('bad'); upd(); };
       wrap.appendChild(b);
     });
   }
   function upd() {
-    $('#pn').textContent = people; $('#pl').textContent = people === 1 ? 'persona' : 'personas';
-    const ids = [...sel], tot = ids.reduce((a, i) => a + PRICE[i], 0) * people;
-    $('#sum').innerHTML = ids.length ? `<b>${ids.map(i => NAME[i]).join(', ')}</b><br>${people} ${people === 1 ? 'persona' : 'personas'}${hour ? ' · ' + hour : ''}${d.value ? ' · ' + dayName(d.value) : ''}<br>Total aproximado: <b>S/ ${tot}</b> (precios de ejemplo)` : 'Aquí verás el resumen de tu cita.';
+    const any = P.some(s => s.size), tot = P.reduce((a, s) => a + personTotal(s), 0);
+    $('#sum').innerHTML = any ? P.map((s, i) => `<b>Persona ${i + 1}:</b> ${s.size ? [...s].map(x => NAME[x]).join(', ') : '<i>sin elegir</i>'}`).join('<br>') + `<br>${hour ? hour + ' · ' : ''}${d.value ? dayName(d.value) + '<br>' : ''}Total aproximado: <b>S/ ${tot}</b> (precios de ejemplo)` : 'Aquí verás el resumen de tu cita.';
   }
-  const step = n => { people = Math.min(4, Math.max(1, people + n)); slots(); upd(); };
-  $('#pm').onclick = () => step(-1); $('#pp').onclick = () => step(1);
   d.addEventListener('change', () => { d.closest('.f').classList.toggle('bad', !d.value || new Date(d.value + 'T00:00').getDay() === 0); slots(); upd(); });
   const bad = (el, c) => el.closest('.f').classList.toggle('bad', c);
   $('#book').addEventListener('submit', e => {
@@ -594,20 +606,23 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
     const n = $('#bn'), t = $('#bt');
     const v = [[n, n.value.trim().length < 3], [t, t.value.replace(/\D/g, '').length < 7], [d, !d.value || new Date(d.value + 'T00:00').getDay() === 0]];
     v.forEach(([el, c]) => bad(el, c));
-    const noSvc = !sel.size; $('#svcErr').classList.toggle('bad', noSvc);
+    const cards = [...document.querySelectorAll('.pc')]; let noSvc = false;
+    cards.forEach((c, i) => { const m = !P[i].size; c.classList.toggle('bad', m); if (m) noSvc = true; });
+    $('#svcErr').classList.toggle('bad', noSvc);
     const noHour = !hour; $('#slots').closest('.f').classList.toggle('bad', noHour);
     if (v.some(x => x[1]) || noSvc || noHour) return;
-    const start = parseInt(hour), list = JSON.parse(localStorage.getItem('jhonrd_citas') || '[]');
-    for (let k = 0; k < people; k++) list.push({ fecha: d.value, hora: pad(start + k) });
+    const np = P.length, start = parseInt(hour), list = JSON.parse(localStorage.getItem('jhonrd_citas') || '[]');
+    for (let k = 0; k < np; k++) list.push({ fecha: d.value, hora: pad(start + k) });
     try { localStorage.setItem('jhonrd_citas', JSON.stringify(list)); } catch (er) { }
-    const ids = [...sel], tot = ids.reduce((a, i) => a + PRICE[i], 0) * people;
-    const msg = `Hola John RD, quiero apartar una cita.\n\n*Servicios:*\n${ids.map(i => '• ' + NAME[i] + ' (S/ ' + PRICE[i] + ')').join('\n')}\n*Personas:* ${people}\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Hora:* ${hour}${people > 1 ? ' (' + people + ' horas seguidas)' : ''}\n\nQuedo atento(a) a su confirmación. Gracias.`;
+    const tot = P.reduce((a, s) => a + personTotal(s), 0);
+    const quien = P.map((s, i) => `*Persona ${i + 1}* (${pad(start + i)}): ${[...s].map(x => NAME[x]).join(' + ')} (S/ ${personTotal(s)})`).join('\n');
+    const msg = `Hola John RD, quiero apartar una cita.\n\n${quien}\n\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Hora:* ${hour}${np > 1 ? ' (' + np + ' personas seguidas)' : ''}\n\nQuedo atento(a) a su confirmación. Gracias.`;
     const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
     $('#wal').href = url; $('#ok').style.display = 'block';
     window.open(url, '_blank', 'noopener');
     slots(); upd();
   });
-  upd();
+  people(); upd();
 }
 
 /* ---------- texturas dibujadas en código ---------- */
