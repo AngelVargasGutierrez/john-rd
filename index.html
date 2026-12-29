@@ -315,7 +315,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="lg">
       <div class="info">
         <div><small>Dirección</small><b>Calle Zela 526, Tacna</b></div>
-        <div><small>Horario de ejemplo</small><b>Lunes a sábado · 10:00 a 20:00</b></div>
+        <div><small>Horario de ejemplo</small><b>Lunes a sábado · 10:00 a 20:00</b><span style="display:block;color:var(--muted);font-size:.9rem;margin-top:2px">Almuerzo de 13:00 a 14:00 · cada corte toma unos 45 min</span></div>
         <div><small>Instagram</small><b><a href="https://www.instagram.com/johnrd_barber/" target="_blank" rel="noopener">@johnrd_barber</a></b></div>
         <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=John+RD+Barber+Studio%2C+Calle+Zela+526%2C+Tacna%2C+Peru" target="_blank" rel="noopener">Cómo llegar</a></p>
       </div>
@@ -545,8 +545,11 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
   ];
   const NAME = {}, PRICE = {}; SV.forEach(([, l]) => l.forEach(([id, n, p]) => { NAME[id] = n; PRICE[id] = p; }));
   const MAXP = 4, P = [new Set()]; let hour = '';
-  const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]; // cada persona ocupa 1 hora; cierre 20:00
-  const pad = h => String(h).padStart(2, '0') + ':00';
+  /* cada persona ocupa 45 min. Atiende 10:00–13:00 y 14:00–20:00 (almuerzo 13:00–14:00) */
+  const STEP = 45, BLOCKS = [[600, 780], [840, 1200]], SLOTS = [];
+  BLOCKS.forEach(([a, b], bi) => { for (let t = a; t + STEP <= b; t += STEP) SLOTS.push({ t, bi }); });
+  const fmt = t => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  const toMin = s => parseInt(s) * 60 + parseInt(s.slice(3)); 
   const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const d = $('#bd'), today = new Date(); d.min = iso(today); const mx = new Date(); mx.setDate(mx.getDate() + 60); d.max = iso(mx);
   const taken = date => { try { return (JSON.parse(localStorage.getItem('jhonrd_citas') || '[]')).filter(c => c.fecha === date).map(c => c.hora); } catch (e) { return []; } };
@@ -580,18 +583,19 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
     if (!d.value) { av.textContent = 'Elige un día para ver los horarios que nos quedan disponibles.'; return; }
     const wd = new Date(d.value + 'T00:00').getDay();
     if (wd === 0) { av.classList.add('none'); av.textContent = 'Los domingos no atendemos. Elige otro día.'; return; }
-    const now = new Date(), t = taken(d.value), isToday = d.value === iso(now);
-    const free = HOURS.filter(h => !t.includes(pad(h)) && !(isToday && h <= now.getHours()));
-    const starts = free.filter(h => Array.from({ length: n }, (_, k) => h + k).every(x => free.includes(x)));
+    const now = new Date(), tk = taken(d.value), isToday = d.value === iso(now), nowMin = now.getHours() * 60 + now.getMinutes();
+    const ok = SLOTS.map(s => !tk.includes(fmt(s.t)) && !(isToday && s.t <= nowMin));
+    const freeN = ok.filter(Boolean).length;
+    const starts = SLOTS.filter((s, i) => Array.from({ length: n }, (_, k) => k).every(k => SLOTS[i + k] && SLOTS[i + k].bi === s.bi && ok[i + k]));
     if (!starts.length) {
       av.classList.add('none');
-      av.textContent = free.length ? `Ese día solo quedan ${free.length} horario(s) sueltos y no alcanzan para ${n} personas seguidas. Prueba con otro día.` : 'Ese día ya no nos quedan horarios. Prueba con otro día.';
+      av.textContent = freeN ? `Ese día solo quedan ${freeN} horario(s) sueltos y no alcanzan para ${n} personas seguidas. Prueba con otro día.` : 'Ese día ya no nos quedan horarios. Prueba con otro día.';
       return;
     }
-    av.textContent = `Horarios que nos quedan disponibles el ${dayName(d.value)}: ${starts.length}.`;
-    starts.forEach(h => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = n > 1 ? `${pad(h)} – ${pad(h + n)}` : pad(h);
-      b.onclick = () => { wrap.querySelectorAll('.slot').forEach(s => s.classList.remove('on')); b.classList.add('on'); hour = pad(h); wrap.closest('.f').classList.remove('bad'); upd(); };
+    av.textContent = `Horarios que nos quedan disponibles el ${dayName(d.value)}: ${starts.length}. Cada persona ocupa 45 min y Jhon almuerza de 13:00 a 14:00.`;
+    starts.forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = n > 1 ? `${fmt(s.t)} – ${fmt(s.t + STEP * n)}` : fmt(s.t);
+      b.onclick = () => { wrap.querySelectorAll('.slot').forEach(x => x.classList.remove('on')); b.classList.add('on'); hour = fmt(s.t); wrap.closest('.f').classList.remove('bad'); upd(); };
       wrap.appendChild(b);
     });
   }
@@ -611,12 +615,12 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
     $('#svcErr').classList.toggle('bad', noSvc);
     const noHour = !hour; $('#slots').closest('.f').classList.toggle('bad', noHour);
     if (v.some(x => x[1]) || noSvc || noHour) return;
-    const np = P.length, start = parseInt(hour), list = JSON.parse(localStorage.getItem('jhonrd_citas') || '[]');
-    for (let k = 0; k < np; k++) list.push({ fecha: d.value, hora: pad(start + k) });
+    const np = P.length, start = toMin(hour), list = JSON.parse(localStorage.getItem('jhonrd_citas') || '[]');
+    for (let k = 0; k < np; k++) list.push({ fecha: d.value, hora: fmt(start + STEP * k) });
     try { localStorage.setItem('jhonrd_citas', JSON.stringify(list)); } catch (er) { }
     const tot = P.reduce((a, s) => a + personTotal(s), 0);
-    const quien = P.map((s, i) => `*Persona ${i + 1}* (${pad(start + i)}): ${[...s].map(x => NAME[x]).join(' + ')} (S/ ${personTotal(s)})`).join('\n');
-    const msg = `Hola John RD, quiero apartar una cita.\n\n${quien}\n\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Hora:* ${hour}${np > 1 ? ' (' + np + ' personas seguidas)' : ''}\n\nQuedo atento(a) a su confirmación. Gracias.`;
+    const quien = P.map((s, i) => `*Persona ${i + 1}* (${fmt(start + STEP * i)}): ${[...s].map(x => NAME[x]).join(' + ')} (S/ ${personTotal(s)})`).join('\n');
+    const msg = `Hola John RD, quiero apartar una cita.\n\n${quien}\n\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Hora:* ${hour}${np > 1 ? ' (' + np + ' personas seguidas, 45 min c/u)' : ''}\n\nQuedo atento(a) a su confirmación. Gracias.`;
     const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
     $('#wal').href = url; $('#ok').style.display = 'block';
     window.open(url, '_blank', 'noopener');
