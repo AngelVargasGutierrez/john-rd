@@ -601,7 +601,7 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
   }
   function upd() {
     const any = P.some(s => s.size), tot = P.reduce((a, s) => a + personTotal(s), 0);
-    $('#sum').innerHTML = any ? P.map((s, i) => `<b>Persona ${i + 1}:</b> ${s.size ? [...s].map(x => NAME[x]).join(', ') : '<i>sin elegir</i>'}`).join('<br>') + `<br>${hour ? hour + ' · ' : ''}${d.value ? dayName(d.value) + '<br>' : ''}Total aproximado: <b>S/ ${tot}</b> (precios de ejemplo)` : 'Aquí verás el resumen de tu cita.';
+    $('#sum').innerHTML = any ? P.map((s, i) => `<b>Persona ${i + 1}:</b> ${s.size ? [...s].map(x => NAME[x]).join(', ') : '<i>sin elegir</i>'}`).join('<br>') + `<br>${hour ? 'De ' + hour + ' a ' + fmt(toMin(hour) + STEP * P.length) + ' · ' : ''}${d.value ? dayName(d.value) + '<br>' : ''}Total aproximado: <b>S/ ${tot}</b> (precios de ejemplo)` : 'Aquí verás el resumen de tu cita.';
   }
   d.addEventListener('change', () => { d.closest('.f').classList.toggle('bad', !d.value || new Date(d.value + 'T00:00').getDay() === 0); slots(); upd(); });
   const bad = (el, c) => el.closest('.f').classList.toggle('bad', c);
@@ -619,8 +619,8 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
     for (let k = 0; k < np; k++) list.push({ fecha: d.value, hora: fmt(start + STEP * k) });
     try { localStorage.setItem('jhonrd_citas', JSON.stringify(list)); } catch (er) { }
     const tot = P.reduce((a, s) => a + personTotal(s), 0);
-    const quien = P.map((s, i) => `*Persona ${i + 1}* (${fmt(start + STEP * i)}): ${[...s].map(x => NAME[x]).join(' + ')} (S/ ${personTotal(s)})`).join('\n');
-    const msg = `Hola John RD, quiero apartar una cita.\n\n${quien}\n\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Hora:* ${hour}${np > 1 ? ' (' + np + ' personas seguidas, 45 min c/u)' : ''}\n\nQuedo atento(a) a su confirmación. Gracias.`;
+    const quien = P.map((s, i) => `*Persona ${i + 1}* (${fmt(start + STEP * i)} a ${fmt(start + STEP * (i + 1))}): ${[...s].map(x => NAME[x]).join(' + ')} (S/ ${personTotal(s)})`).join('\n');
+    const msg = `Hola John RD, quiero apartar una cita.\n\n${quien}\n\n*Total aprox.:* S/ ${tot}\n\n*Nombre:* ${n.value.trim()}\n*Teléfono:* ${t.value.trim()}\n*Fecha:* ${dayName(d.value)}\n*Horario:* de ${hour} a ${fmt(start + STEP * np)}${np > 1 ? ' (' + np + ' personas seguidas, 45 min c/u)' : ' (45 min)'}\n\nQuedo atento(a) a su confirmación. Gracias.`;
     const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
     $('#wal').href = url; $('#ok').style.display = 'block';
     window.open(url, '_blank', 'noopener');
