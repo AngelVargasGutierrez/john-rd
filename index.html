@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John RD Barber Studio · Ponte peluche · Tacna</title>
+<meta name="description" content="John RD Barber Studio, el barbero de los niños, en Tacna. Recorre el estudio en 3D, conoce la marca y aparta tu cita.">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:title" content="John RD Barber Studio">
+<meta property="og:description" content="Desde Dominicana para el mundo. Ponte peluche.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0d'/%3E%3Ctext x='16' y='21' font-family='Arial Black,sans-serif' font-size='14' font-weight='900' text-anchor='middle' fill='%23fff'%3ERD%3C/text%3E%3Crect y='26' width='16' height='3' fill='%23ce1126'/%3E%3Crect x='16' y='26' width='16' height='3' fill='%23002d62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0d;--ink2:#141419;--paper:#f3f0e9;--red:#ce1126;--blue:#002d62;--neon:#3aa0ff;--brick:#8a3d24;--muted:#a9a7b0;--display:"Anton","Impact",sans-serif;--body:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--body);color:var(--paper);background:var(--ink);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,40px)}
+.eyebrow{font:800 .78rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:99px;border:0;font:800 .95rem var(--body);letter-spacing:.04em;text-transform:uppercase;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 14px 34px -12px rgba(206,17,38,.8)}
+.btn.line{background:transparent;color:var(--paper);border:2px solid rgba(243,240,233,.5)}
+.btn.line:hover{border-color:var(--paper)}
+.btn.light{background:var(--paper);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* barra superior */
+.bar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,44px);background:linear-gradient(#0a0a0dcc,#0a0a0d00)}
+.logo{display:flex;align-items:center;gap:10px;font:400 1.5rem var(--display);letter-spacing:.04em}
+.flag{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#fff,#fff) center/100% 16% no-repeat,linear-gradient(#fff,#fff) center/16% 100% no-repeat,conic-gradient(#ce1126 0 25%,#002d62 0 50%,#ce1126 0 75%,#002d62 0)}
+.bar nav{display:flex;gap:26px;font:800 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.bar nav a{opacity:.8;padding:8px 0;border-bottom:2px solid transparent;transition:.2s}
+.bar nav a:hover{opacity:1;border-color:var(--red)}
+.bar .btn{min-height:42px;padding:8px 20px;font-size:.8rem}
+
+/* historia 3D */
+.story{position:relative;height:720vh;background:var(--ink)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 60% 40%,#2a1710,#0a0a0d 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s;touch-action:pan-y}
+.is-3d #gl{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+.mo{position:absolute;left:clamp(20px,6vw,96px);top:50%;max-width:min(520px,86vw);opacity:0;transform:translateY(-44%);pointer-events:none;will-change:opacity,transform}
+.mo.r{left:auto;right:clamp(20px,6vw,96px)}
+.mo h1,.mo h2{font:400 clamp(3.4rem,9.4vw,9rem)/.9 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:12px 0 18px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.mo h2{font-size:clamp(2.8rem,6.6vw,6rem)}
+.mo h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.mo p{max-width:42ch;color:#e6e3dc;font-size:clamp(1rem,1.25vw,1.15rem);text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.mo .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mo{padding:clamp(20px,2.4vw,34px);border-radius:28px;background:linear-gradient(150deg,rgba(10,10,13,.78),rgba(10,10,13,.5));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.mo.on{pointer-events:auto}
+.mo.c{left:50%;right:auto;top:auto;bottom:7vh;text-align:center;transform:translateX(-50%);max-width:min(680px,90vw)}
+.mo.c p{margin-inline:auto}.mo.c .cta{justify-content:center}
+.dots{position:absolute;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:5}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(243,240,233,.3);transition:.3s}
+.dots i.on{background:var(--red);transform:scale(1.5)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:800 .7rem var(--body);letter-spacing:.3em;text-transform:uppercase;color:#d8d5cd;display:grid;justify-items:center;gap:8px;transition:opacity .4s}
+.hint::after{content:"";width:2px;height:34px;background:linear-gradient(var(--paper),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.no-3d .story{height:auto}
+.no-3d .stage{position:relative;height:auto;padding:120px 0 60px;background:#1a0f0a url(img/jhon3d.jpg) right center/contain no-repeat}
+.no-3d #gl,.no-3d .dots,.no-3d .hint{display:none}
+.no-3d .mo{position:relative;left:auto;right:auto;top:auto;opacity:1;transform:none;margin:0 clamp(20px,6vw,96px) 60px;pointer-events:auto}
+
+/* identidad de marca */
+.brand{padding:clamp(70px,10vw,130px) 0;background:var(--paper);color:var(--ink);position:relative}
+.brand::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 36px,var(--paper) 36px 72px)}
+.sec-t{font:400 clamp(2.8rem,7.4vw,6.4rem)/.92 var(--display);text-transform:uppercase;margin:10px 0 14px}
+.sec-p{max-width:56ch;color:#4a4950;font-size:1.08rem}
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:44px}
+.bc{border-radius:26px;padding:clamp(20px,3vw,34px);position:relative;overflow:hidden}
+.bc h3{font:800 .74rem var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+.b-mark{grid-column:span 7;background:var(--ink);color:#fff;min-height:420px;display:grid;align-content:center;justify-items:center;text-align:center}
+.b-mark .wm{font:400 clamp(5rem,14vw,12rem)/.85 var(--display);letter-spacing:.01em}
+.b-mark .wm span{color:var(--red)}
+.b-mark .sub{font:800 clamp(.8rem,1.5vw,1.1rem) var(--body);letter-spacing:.7em;margin:18px -.7em 0 0;text-transform:uppercase}
+.b-mark .flag{position:absolute;right:26px;top:26px;width:62px;height:62px;border-width:3px}
+.b-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.b-pal{grid-column:span 5;background:#fff;border:2px solid #e6e2d8}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw b{display:block;aspect-ratio:1;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .25s}
+.sw div:hover b{transform:translateY(-4px) rotate(-2deg)}
+.sw small{display:block;margin-top:6px;font:800 .72rem var(--body);letter-spacing:.06em}
+.sw small span{display:block;font-weight:500;opacity:.6;letter-spacing:0}
+.b-pat{grid-column:span 5;background:var(--ink);color:#fff;min-height:300px}
+.checker{height:70px;border-radius:12px;background:conic-gradient(#fff 25%,#0a0a0d 0 50%,#fff 0 75%,#0a0a0d 0) 0 0/70px 70px;margin-bottom:14px}
+.cape{height:110px;border-radius:12px;background:repeating-linear-gradient(90deg,#0a0a0d 0 22px,#fff 22px 44px,#0a0a0d 44px 66px,#ce1126 66px 76px)}
+.b-pat p{margin-top:14px;font-size:.92rem;color:#c8c5be}
+.b-voz{grid-column:span 7;background:var(--blue);color:#fff;display:grid;align-content:center;gap:6px;min-height:300px}
+.b-voz q{display:block;font:400 clamp(2rem,4.6vw,3.8rem)/1.02 var(--display);text-transform:uppercase;quotes:none}
+.b-voz q:nth-of-type(2){color:#ffb8c0}.b-voz q:nth-of-type(3){opacity:.6}
+.b-card{grid-column:span 12;background:linear-gradient(120deg,#e8e3d8,#d6d0c3);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:400px;perspective:1200px}
+.b-card p{max-width:40ch;color:#3b3a40}
+.b-card h3{opacity:.6}
+.card3d{justify-self:center;width:min(430px,100%);aspect-ratio:1.75;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+.card3d>div{position:absolute;inset:0;border-radius:16px;padding:22px 26px;backface-visibility:hidden;box-shadow:0 40px 60px -26px rgba(0,0,0,.6)}
+.cf{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cf .wm{font:400 3.4rem/.9 var(--display)}.cf .wm span{color:var(--red)}
+.cf small{font:800 .62rem var(--body);letter-spacing:.4em;text-transform:uppercase}
+.cf .row{display:flex;justify-content:space-between;align-items:flex-end;font-size:.72rem;color:#c8c5be}
+.cf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;border-radius:0 0 16px 16px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.cb{background:#fff;transform:rotateY(180deg);color:var(--ink);display:grid;place-items:center;text-align:center}
+.cb .checker{width:100%;height:46px;margin:0;border-radius:6px;background-size:46px 46px}
+.cb b{font:400 1.9rem var(--display);letter-spacing:.06em}
+.hintc{font-size:.78rem;opacity:.55;margin-top:10px}
+
+/* servicios */
+.svc{padding:clamp(70px,10vw,120px) 0;background:var(--ink)}
+.svc .sec-p{color:var(--muted)}
+.slist{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv{border:1px solid rgba(243,240,233,.16);border-radius:24px;padding:28px;background:linear-gradient(160deg,#17171d,#0e0e12);transition:transform .25s,border-color .25s}
+.sv:hover{transform:translateY(-6px);border-color:var(--red)}
+.sv h3{font:400 2rem var(--display);text-transform:uppercase;letter-spacing:.02em}
+.sv ul{list-style:none;margin-top:14px}
+.sv li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(243,240,233,.12);color:#dcd9d1}
+.sv li b{font-weight:800;color:#fff;white-space:nowrap}
+.note{margin-top:18px;color:var(--muted);font-size:.86rem}
+
+/* videos */
+.vid{padding:clamp(70px,10vw,120px) 0;background:#101015}
+.reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.reel{background:#fff;border-radius:22px;overflow:hidden}
+.reel iframe{display:block;width:100%;height:600px;border:0}
+
+/* ubicación */
+.loc{padding:clamp(70px,10vw,120px) 0 140px;background:var(--ink);position:relative}
+.lg{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.info{display:grid;gap:12px}
+.info div{padding:18px 22px;border-radius:18px;background:#16161c;border:1px solid rgba(243,240,233,.1)}
+.info small{display:block;font:800 .7rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.info b{font-size:1.15rem}
+.map{aspect-ratio:4/3.3;border-radius:24px;overflow:hidden;border:1px solid rgba(243,240,233,.14)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+.foot{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .bar nav{display:none}
+  .b-mark,.b-pal,.b-pat,.b-voz{grid-column:span 12}
+  .b-card{grid-template-columns:1fr}
+  .slist,.lg{grid-template-columns:1fr}
+  .shade{background:radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(0,0,0,.5)),linear-gradient(0deg,rgba(10,10,13,.92),rgba(10,10,13,.2) 55%,transparent)}
+  .mo,.mo.r,.mo.c{left:14px;right:14px;top:auto;bottom:18px;max-width:none;transform:none;text-align:left;padding:18px}
+  .mo.c p{margin-inline:0}.mo.c .cta{justify-content:flex-start}
+  .mo h1{font-size:clamp(3.6rem,19vw,6rem)}.mo h2{font-size:clamp(2.6rem,13vw,4rem)}
+  .dots{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="John RD Barber Studio"><span class="flag"></span>JOHN RD</a>
+  <nav aria-label="Principal"><a href="#story">El estudio</a><a href="#marca">La marca</a><a href="#servicios">Servicios</a><a href="#videos">Videos</a><a href="#ubicacion">Ubicación</a></nav>
+  <a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita</a>
+</header>
+
+<section class="story" id="story">
+  <div class="stage" id="top">
+    <canvas id="gl" role="img" aria-label="Recorrido en 3D por el estudio John RD Barber Studio: poste de barbero, sillón, mural de la marca y el barbero"></canvas>
+    <div class="shade"></div>
+
+    <div class="mo" data-i="0">
+      <p class="eyebrow">Barber Studio · Tacna</p>
+      <h1>John <em>RD</em></h1>
+      <p>El barbero de los niños. Desde Dominicana para el mundo.</p>
+      <div class="cta"><a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita</a><a class="btn line" href="#marca">Ver la marca</a></div>
+    </div>
+    <div class="mo r" data-i="1">
+      <p class="eyebrow">01 · El sillón</p>
+      <h2>Aquí empieza cada corte</h2>
+      <p>Cuero negro, cromo y una luz cálida sobre el ladrillo. Un espacio pensado para que grandes y chicos se sientan en casa desde que se sientan.</p>
+    </div>
+    <div class="mo" data-i="2">
+      <p class="eyebrow">02 · La marca</p>
+      <h2>Un mural que se reconoce</h2>
+      <p>Blanco, negro, tablero y la bandera de su tierra. La identidad de John RD vive en la pared, en las capas y en cada detalle del local.</p>
+      <div class="cta"><a class="btn line" href="#marca">Ver el manual de marca</a></div>
+    </div>
+    <div class="mo r" data-i="3">
+      <p class="eyebrow">03 · El barbero</p>
+      <h2>Dominicano en Tacna</h2>
+      <p>Jhon corta con detalle y con mucha paciencia: por eso lo llaman el barbero de los niños. Degradados, mohawk fade y barba.</p>
+    </div>
+    <div class="mo c" data-i="4">
+      <p class="eyebrow">Calle Zela 526 · Tacna</p>
+      <h2>Ponte peluche</h2>
+      <p>Aparta tu espacio a tiempo y pasa por la silla.</p>
+      <div class="cta"><a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita por WhatsApp</a><a class="btn line" href="#ubicacion">Cómo llegar</a></div>
+    </div>
+
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hint" id="hint">Desliza</div>
+  </div>
+</section>
+
+<section class="brand" id="marca">
+  <div class="wrap">
+    <p class="eyebrow">Identidad de marca</p>
+    <h2 class="sec-t">Una marca que se siente igual en la silla y en tu celular</h2>
+    <p class="sec-p">Tomamos lo que ya existe en el local —el mural, las capas, el ladrillo, la bandera— y lo ordenamos en un sistema claro para que todo luzca de la misma casa.</p>
+    <div class="bgrid">
+      <article class="bc b-mark rv"><span class="flag"></span><h3 style="color:#fff">Logotipo</h3><div class="wm">JOHN <span>RD</span></div><div class="sub">Barber Studio</div></article>
+      <article class="bc b-pal rv"><h3>Colores</h3><div class="sw">
+        <div><b style="background:#0a0a0d"></b><small>Negro estudio<span>#0A0A0D</span></small></div>
+        <div><b style="background:#f3f0e9"></b><small>Blanco mural<span>#F3F0E9</span></small></div>
+        <div><b style="background:#ce1126"></b><small>Rojo RD<span>#CE1126</span></small></div>
+        <div><b style="background:#002d62"></b><small>Azul RD<span>#002D62</span></small></div>
+        <div><b style="background:#8a3d24"></b><small>Ladrillo<span>#8A3D24</span></small></div>
+        <div><b style="background:#3aa0ff"></b><small>Neón<span>#3AA0FF</span></small></div></div></article>
+      <article class="bc b-pat rv"><h3 style="color:#fff">Patrones</h3><div class="checker"></div><div class="cape"></div><p>El tablero del mural y las rayas de las capas, listos para tarjetas, delantales y redes.</p></article>
+      <article class="bc b-voz rv"><h3 style="color:#fff">Voz</h3><q>Ponte peluche.</q><q>Desde Dominicana para el mundo.</q><q>El barbero de los niños.</q></article>
+      <article class="bc b-card rv"><div><h3>Aplicación</h3><p class="sec-p" style="font-size:1rem">Así se vería la tarjeta de presentación. Muévela con el cursor, o tócala para voltearla.</p><p class="hintc">Diseño de ejemplo.</p></div>
+        <div class="card3d" id="card" tabindex="0" aria-label="Tarjeta de presentación de John RD, de ejemplo"><div class="cf"><small>Barber Studio</small><div class="wm">JOHN <span>RD</span></div><div class="row"><span>Calle Zela 526 · Tacna</span><span>@johnrd_barber</span></div></div><div class="cb"><div style="width:100%"><div class="checker"></div><b style="display:block;margin:16px 0 2px">PONTE PELUCHE</b><span style="font-size:.7rem;letter-spacing:.3em;text-transform:uppercase">El barbero de los niños</span></div></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="servicios">
+  <div class="wrap">
+    <p class="eyebrow">Servicios</p>
+    <h2 class="sec-t">Elige tu silla</h2>
+    <p class="sec-p">Cortes, barba y un trato especial para los más chicos.</p>
+    <div class="slist">
+      <div class="sv rv"><h3>Cortes</h3><ul><li>Degradado (fade)<b>S/ 30</b></li><li>Corte clásico<b>S/ 25</b></li><li>Mohawk fade<b>S/ 35</b></li></ul></div>
+      <div class="sv rv"><h3>Barba</h3><ul><li>Perfilado<b>S/ 15</b></li><li>Con toalla caliente<b>S/ 25</b></li><li>Corte + barba<b>S/ 40</b></li></ul></div>
+      <div class="sv rv"><h3>Niños</h3><ul><li>Corte para niños<b>S/ 20</b></li><li>Primer corte<b>S/ 20</b></li><li>Papá e hijo<b>S/ 50</b></li></ul></div>
+    </div>
+    <p class="note">Precios de ejemplo: se reemplazan por los reales de la barbería.</p>
+    <p style="margin-top:28px"><a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita</a></p>
+  </div>
+</section>
+
+<section class="vid" id="videos">
+  <div class="wrap">
+    <p class="eyebrow">En movimiento</p>
+    <h2 class="sec-t">El estudio, en sus videos</h2>
+    <p class="sec-p">Clips reales de su Instagram, tal como los publica.</p>
+    <div class="reels">
+      <div class="reel rv"><iframe loading="lazy" title="Video de John RD" src="https://www.instagram.com/reel/DhOGJ1HNVyZ/embed" allowfullscreen scrolling="no"></iframe></div>
+      <div class="reel rv"><iframe loading="lazy" title="Video de John RD" src="https://www.instagram.com/reel/DVyuJweEfWb/embed" allowfullscreen scrolling="no"></iframe></div>
+      <div class="reel rv"><iframe loading="lazy" title="Video de John RD" src="https://www.instagram.com/reel/C9JZ2GDtao6/embed" allowfullscreen scrolling="no"></iframe></div>
+    </div>
+    <p style="margin-top:28px"><a class="btn line" href="https://www.instagram.com/johnrd_barber/" target="_blank" rel="noopener">Ver más en Instagram</a></p>
+  </div>
+</section>
+
+<section class="loc" id="ubicacion">
+  <div class="wrap">
+    <p class="eyebrow">Ubicación</p>
+    <h2 class="sec-t">Calle Zela 526</h2>
+    <div class="lg">
+      <div class="info">
+        <div><small>Dirección</small><b>Calle Zela 526, Tacna</b></div>
+        <div><small>Horario de ejemplo</small><b>Lunes a sábado · 10:00 a 20:00</b></div>
+        <div><small>Instagram</small><b><a href="https://www.instagram.com/johnrd_barber/" target="_blank" rel="noopener">@johnrd_barber</a></b></div>
+        <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><a class="btn red wa" href="#" target="_blank" rel="noopener">Aparta tu cita</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=John+RD+Barber+Studio%2C+Calle+Zela+526%2C+Tacna%2C+Peru" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+      <div class="map"><iframe title="Mapa de John RD Barber Studio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=John%20RD%20Barber%20Studio%2C%20Calle%20Zela%20526%2C%20Tacna%2C%20Peru&amp;output=embed"></iframe></div>
+    </div>
+    <p class="foot">© <span id="yr"></span> John RD Barber Studio · Sitio de demostración: precios y horario de ejemplo. El estudio 3D es una recreación ilustrativa.</p>
+  </div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+// A small, safe base for a 3D page. Works with any recent three.js.
+//
+//   import * as THREE from 'three';
+//   import { createStage } from './stage.js';
+//   const stage = await createStage(THREE, {
+//     canvas: document.querySelector('canvas'),
+//     setup({ scene, camera, renderer }) { ... },      // may be async; add lights, objects
+//     frame({ dt, time, pointer, reduced }) { ... },   // pose everything; called before each draw
+//     resize({ width, height, portrait }) { ... },     // optional; frame the object. Also runs when
+//                                                      // sharpness drops, so rebuild textures only if the size changed
+//   });
+//   if (!stage) the page has no 3D: <html class="no-3d"> is set, show your still picture.
+//
+// frame() runs once before createStage returns, so use its arguments there, not `stage`.
+// A scene measured in pixels (like Hot Sauce) needs its own near, far and toneMapping (THREE.NoToneMapping).
+// If the graphics context is lost later, "is-3d" is replaced by "no-3d". Hide and show the
+// canvas with these two classes only, never with inline styles, and that case works by itself.
+// In a single-file page, paste this file into the module script and drop the word `export`.
+//
+// <html> gets the class "is-3d" after the first frame is drawn: fade the canvas in on it.
+// Call stage.redraw() after a change when motion is reduced (for example on scroll).
+
+async function createStage(THREE, { canvas, setup, frame, resize, maxRatio = 2, minRatio = 0.75, renderer: options = {}, fov = 28, near = 0.1, far = 200, toneMapping = THREE.ACESFilmicToneMapping }) {
+  const root = document.documentElement;
+  const fail = (why) => { console.warn('3D is off:', why); root.classList.remove('is-3d'); root.classList.add('no-3d'); return null; };
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', ...options });
+  } catch (error) { return fail(error.message); }
+
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = toneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(fov, 1, near, far);
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };           // -1..1, eased
+  let ratio = Math.min(devicePixelRatio || 1, maxRatio);
+  let width = 0, height = 0, visible = true, lost = false, raf = 0, last = 0, time = 0, dirty = true;
+
+  function fit() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    width = w; height = h;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    resize?.({ width, height, portrait: w < h * 0.95, scene, camera, renderer });
+    dirty = true;
+  }
+
+  // Lower the sharpness when frames stay slow. It never goes back up, so it cannot flicker.
+  let slow = 0, seen = 0;
+  function watch(ms) {
+    if (++seen < 40 || ms > 250) return;                  // ignore start-up and pauses
+    slow = ms > 22 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 30 && ratio > minRatio) { ratio = Math.max(minRatio, ratio * 0.8); slow = 0; seen = 0; fit(); draw(0); }   // draw again: resizing clears the canvas
+  }
+
+  function draw(dt) {
+    const k = 1 - Math.exp(-dt * 6);
+    pointer.x += (pointer.tx - pointer.x) * k;
+    pointer.y += (pointer.ty - pointer.y) * k;
+    frame?.({ dt, time, pointer, reduced: media.matches, scene, camera, renderer, width, height });
+    renderer.render(scene, camera);
+  }
+
+  function loop(now) {
+    raf = 0;
+    if (!visible || document.hidden || lost) return;
+    const ms = last ? now - last : 16;
+    last = now;
+    if (media.matches) {                                  // reduced motion: draw only when something changed
+      if (dirty) { dirty = false; pointer.tx = pointer.ty = 0; draw(1); }
+    } else {
+      const dt = Math.min(ms / 1000, 0.05);
+      time += dt;
+      draw(dt);
+      watch(ms);
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  const wake = () => { if (!raf) { last = 0; seen = 0; raf = requestAnimationFrame(loop); } };
+
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; fail('the graphics context was lost'); });
+  try { await setup?.({ scene, camera, renderer }); }
+  catch (error) { renderer.dispose(); return fail(error?.message ?? error); }
+  if (lost) return null;
+  fit();
+  try { await renderer.compileAsync?.(scene, camera); } catch { /* it compiles on the first draw instead */ }
+  if (lost) return null;
+  draw(1);
+  root.classList.add('is-3d');
+
+  const sizes = new ResizeObserver(() => { fit(); if (width && !lost) draw(0); });
+  sizes.observe(canvas);
+  const views = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); }, { rootMargin: '100px' });
+  views.observe(canvas);
+  const move = (e) => { if (e.pointerType === 'touch') return; pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = (e.clientY / innerHeight) * 2 - 1; };
+  const leave = () => { pointer.tx = pointer.ty = 0; };
+  const redraw = () => { dirty = true; };
+  addEventListener('pointermove', move, { passive: true });
+  document.addEventListener('pointerleave', leave);
+  document.addEventListener('visibilitychange', wake);
+  media.addEventListener('change', redraw);
+  wake();
+
+  return {
+    scene, camera, renderer, pointer, redraw,
+    get lost() { return lost; },
+    get ratio() { return ratio; },
+    get width() { return width; },
+    get height() { return height; },
+    stop() {
+      cancelAnimationFrame(raf); lost = true;
+      sizes.disconnect(); views.disconnect();
+      removeEventListener('pointermove', move);
+      document.removeEventListener('pointerleave', leave);
+      document.removeEventListener('visibilitychange', wake);
+      media.removeEventListener('change', redraw);
+      renderer.dispose();
+    },
+  };
+}
+
+// Progress 0..1 of a tall section with a sticky stage inside it, smoothed over time.
+//   const story = scrollProgress(document.querySelector('.story'));
+//   in frame(): const p = story.update(dt, reduced);
+function scrollProgress(section, speed = 7) {
+  let value = null;
+  return {
+    update(dt, reduced = false) {
+      const box = section.getBoundingClientRect();
+      const target = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
+      value = value === null || reduced ? target : value + (target - value) * (1 - Math.exp(-dt * speed));
+      return value;
+    },
+  };
+}
+
+// keys(p, [[0, 0], [0.4, 2], [0.6, 2], [1, -1]]) → value at p. It stops at every key: good for
+// moves with a rest between them. For one flowing move through many keys, use curve() below.
+function keys(p, list) {
+  if (p <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) {
+    const [b, y] = list[i];
+    if (p <= b) {
+      const [a, x] = list[i - 1];
+      const t = b === a ? 1 : (p - a) / (b - a);
+      return x + (y - x) * t * t * (3 - 2 * t);
+    }
+  }
+  return list[list.length - 1][1];
+}
+
+// const x = curve([[0, 0], [0.3, 1], [0.6, 4], [1, 5]]); x(p) → one smooth line through all keys:
+// no stop at a key and never past a key's value. Two equal keys in a row make a rest.
+function curve(list) {
+  const n = list.length, x = list.map((k) => k[0]), y = list.map((k) => k[1]), d = [], m = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) d[i] = (y[i + 1] - y[i]) / (x[i + 1] - x[i]);
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) continue;
+    const a = x[i] - x[i - 1], b = x[i + 1] - x[i];
+    m[i] = (3 * (a + b)) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]);
+  }
+  return (p) => {
+    if (p <= x[0]) return y[0];
+    if (p >= x[n - 1]) return y[n - 1];
+    let i = 0;
+    while (p > x[i + 1]) i++;
+    const h = x[i + 1] - x[i], t = (p - x[i]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * h * m[i] + (3 * t2 - 2 * t3) * y[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
+
+// Where a 3D point is on the canvas, in CSS pixels: for HTML labels and leader lines.
+//   const { x, y, front } = screenPoint(stage, part.localToWorld(vector.set(0, 1, 0)));
+function screenPoint({ camera, width, height }, point) {
+  const v = point.clone().project(camera);
+  return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, front: v.z < 1 };
+}
+
+/* ================= John RD · estudio 3D ================= */
+const WA_NUMBER = '51926133139'; // WhatsApp de John RD
+const waHref = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hola John RD, quiero apartar una cita');
+document.querySelectorAll('a.wa').forEach(a => a.href = waHref);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* revelar al entrar */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* tarjeta 3D */
+{
+  const c = document.getElementById('card'); let flip = 0, rx = 0, ry = 0;
+  const set = () => c.style.transform = `rotateX(${rx}deg) rotateY(${ry + flip}deg)`;
+  c.parentElement.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = c.getBoundingClientRect(); ry = ((e.clientX - r.left) / r.width - .5) * 28; rx = -((e.clientY - r.top) / r.height - .5) * 22; set(); });
+  c.parentElement.addEventListener('pointerleave', () => { rx = ry = 0; set(); });
+  const f = () => { flip = flip ? 0 : 180; set(); };
+  c.addEventListener('click', f); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+}
+
+/* ---------- texturas dibujadas en código ---------- */
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+function canvasTex(w, h, draw, rep, aniso = 8) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  return t;
+}
+const BLUE = '#002d62', RED = '#ce1126';
+function drawFlag(g, x, y, s) {
+  g.fillStyle = BLUE; g.fillRect(x, y, s / 2, s / 2); g.fillRect(x + s / 2, y + s / 2, s / 2, s / 2);
+  g.fillStyle = RED; g.fillRect(x + s / 2, y, s / 2, s / 2); g.fillRect(x, y + s / 2, s / 2, s / 2);
+  g.fillStyle = '#fff'; g.fillRect(x + s * .44, y, s * .12, s); g.fillRect(x, y + s * .44, s, s * .12);
+}
+function brickDraw(g, w, h) {
+  g.fillStyle = '#2b1710'; g.fillRect(0, 0, w, h);
+  const rows = 8, bw = w / 4, bh = h / rows, gap = 5;
+  for (let r = 0; r < rows; r++) for (let i = -1; i < 5; i++) {
+    const x = i * bw + (r % 2 ? bw / 2 : 0) + gap / 2, y = r * bh + gap / 2;
+    const v = (rnd() - .5) * 38;
+    g.fillStyle = `rgb(${142 + v | 0},${66 + v * .5 | 0},${42 + v * .4 | 0})`;
+    g.fillRect(x, y, bw - gap, bh - gap);
+    g.fillStyle = 'rgba(255,200,150,.07)'; g.fillRect(x, y, bw - gap, 4);
+    for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(0,0,0,${rnd() * .18})`; g.fillRect(x + rnd() * bw, y + rnd() * bh, 2 + rnd() * 5, 2); }
+  }
+}
+function muralDraw(g, w, h) {
+  g.fillStyle = '#f1eee6'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(80,70,60,${rnd() * .05})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 5, 2 + rnd() * 5); }
+  /* franja de tablero con mini banderas */
+  const t = 80;
+  for (let i = 0; i < w / t; i++) for (let j = 0; j < 2; j++) {
+    const dark = (i + j) % 2 === 0;
+    g.fillStyle = dark ? '#0a0a0d' : '#f6f3ec'; g.fillRect(i * t, j * t, t, t);
+    if (!dark && i % 3 === 1) drawFlag(g, i * t + 14, j * t + 14, 52);
+  }
+  g.fillStyle = '#0a0a0d'; g.fillRect(0, h - 70, w, 70); g.fillStyle = RED; g.fillRect(0, h - 70, w / 2, 14); g.fillStyle = BLUE; g.fillRect(w / 2, h - 70, w / 2, 14);
+  /* disco con la bandera */
+  const cx = 560, cy = 720, R = 400;
+  g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+  drawFlag(g, cx - R, cy - R, R * 2); g.restore();
+  g.lineWidth = 16; g.strokeStyle = '#0a0a0d'; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+  /* busto: delantal a rayas */
+  g.save(); g.beginPath(); g.arc(cx, cy, R - 8, 0, 7); g.clip();
+  g.beginPath(); g.moveTo(cx - 330, cy + 420); g.lineTo(cx - 190, cy + 130); g.quadraticCurveTo(cx, cy + 90, cx + 190, cy + 130); g.lineTo(cx + 330, cy + 420); g.closePath();
+  g.fillStyle = '#0a0a0d'; g.fill(); g.clip();
+  g.fillStyle = '#f1eee6'; for (let x = cx - 340; x < cx + 340; x += 46) g.fillRect(x, cy + 100, 14, 360);
+  g.restore();
+  g.save(); g.beginPath(); g.arc(cx, cy, R - 8, 0, 7); g.clip();
+  /* cuello y cabeza */
+  g.fillStyle = '#f1eee6'; g.strokeStyle = '#0a0a0d'; g.lineWidth = 12;
+  g.fillRect(cx - 70, cy + 60, 140, 100); g.strokeRect(cx - 70, cy + 60, 140, 100);
+  g.beginPath(); g.ellipse(cx, cy - 60, 135, 165, 0, 0, 7); g.fill(); g.stroke();
+  /* pelo */
+  g.fillStyle = '#0a0a0d'; g.beginPath(); g.ellipse(cx, cy - 150, 140, 100, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#f1eee6'; g.beginPath(); g.ellipse(cx, cy - 112, 118, 60, 0, Math.PI, 0); g.fill();
+  /* barba */
+  g.fillStyle = '#0a0a0d'; g.beginPath();
+  g.moveTo(cx - 135, cy - 40); g.quadraticCurveTo(cx - 140, cy + 140, cx, cy + 150); g.quadraticCurveTo(cx + 140, cy + 140, cx + 135, cy - 40);
+  g.quadraticCurveTo(cx + 90, cy + 20, cx + 60, cy + 20); g.quadraticCurveTo(cx, cy + 50, cx - 60, cy + 20); g.quadraticCurveTo(cx - 90, cy + 20, cx - 135, cy - 40); g.fill();
+  g.fillStyle = '#f1eee6'; g.beginPath(); g.ellipse(cx, cy + 62, 34, 12, 0, 0, 7); g.fill();
+  /* lentes */
+  g.fillStyle = '#0a0a0d'; g.beginPath(); g.roundRect(cx - 120, cy - 105, 100, 62, 18); g.fill(); g.beginPath(); g.roundRect(cx + 20, cy - 105, 100, 62, 18); g.fill(); g.fillRect(cx - 24, cy - 92, 48, 12);
+  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(cx - 100, cy - 95, 26, 8); g.fillRect(cx + 40, cy - 95, 26, 8);
+  g.restore();
+  /* tijeras */
+  g.strokeStyle = '#0a0a0d'; g.lineWidth = 14; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 250, cy + 40); g.lineTo(cx + 150, cy + 300); g.moveTo(cx + 150, cy + 40); g.lineTo(cx + 250, cy + 300); g.stroke();
+  g.lineWidth = 12; g.beginPath(); g.arc(cx + 130, cy + 330, 38, 0, 7); g.stroke(); g.beginPath(); g.arc(cx + 270, cy + 330, 38, 0, 7); g.stroke();
+  /* marca */
+  g.fillStyle = '#0a0a0d'; g.font = '400 330px Anton, Impact, sans-serif'; g.textBaseline = 'alphabetic';
+  g.fillText('JOHN', 1130, 640); g.fillStyle = RED; g.fillText('RD', 1130, 940);
+  g.fillStyle = '#0a0a0d'; g.font = '800 70px Manrope, Arial, sans-serif';
+  g.save(); g.translate(1520, 940); try { g.letterSpacing = '26px'; } catch (e) { } g.fillText('BARBER', 0, -70); g.fillText('STUDIO', 0, 20); g.restore();
+  g.fillStyle = BLUE; g.fillRect(1130, 985, 280, 18); g.fillStyle = RED; g.fillRect(1410, 985, 280, 18);
+}
+function poleDraw(g, w, h) {
+  g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, w, h);
+  const cols = [RED, '#f4f4f4', BLUE, '#f4f4f4'], band = h / 4;
+  for (let i = -8; i < 12; i++) {
+    g.fillStyle = cols[((i % 4) + 4) % 4];
+    g.beginPath(); g.moveTo(0, i * band / 1); g.lineTo(w, i * band - w * .9); g.lineTo(w, i * band - w * .9 + band); g.lineTo(0, i * band + band); g.fill();
+  }
+}
+function glowText(txt, color, w = 1024, h = 256) {
+  return canvasTex(w, h, (g) => {
+    g.clearRect(0, 0, w, h); g.font = '400 150px Anton, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = color; g.shadowBlur = 38; g.fillStyle = color; g.fillText(txt, w / 2, h / 2 + 6);
+    g.shadowBlur = 10; g.fillStyle = color === '#ff3b52' ? '#ffd3d9' : '#d6ecff'; g.fillText(txt, w / 2, h / 2 + 6);
+  });
+}
+function blobTex() {
+  return canvasTex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.6)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+}
+function dotTex() {
+  return canvasTex(64, 64, (g, w, h) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,225,170,1)'); r.addColorStop(1, 'rgba(255,225,170,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+}
+
+/* ---------- escena ---------- */
+const story = document.getElementById('story');
+const sp = scrollProgress(story, 5);
+const moments = [...document.querySelectorAll('.mo')];
+const dots = [...document.querySelectorAll('.dots i')];
+const hint = document.getElementById('hint');
+const WIN = [[-1, -.5, .17, .22], [.22, .29, .38, .43], [.43, .5, .6, .65], [.65, .72, .81, .86], [.86, .92, 2, 3]];
+const win = (p, [a, b, c, d]) => p <= a || p >= d ? 0 : p < b ? (p - a) / (b - a) : p <= c ? 1 : (d - p) / (d - c);
+
+const POSE = [  // posición de la cámara y punto al que mira, por momento
+  { p: [0.6, 1.5, 5.8], l: [1.5, 1.15, 0] },
+  { p: [0.2, 1.35, 2.2], l: [-0.55, 1.0, -1.5] },
+  { p: [0.3, 1.8, 1.6], l: [-0.1, 1.7, -3.5] },
+  { p: [3.4, 1.3, 3.5], l: [4.05, 1.0, -1.7] },
+  { p: [0.4, 2.5, 7.2], l: [0.4, 1.0, -1.0] }
+];
+const T = [0, .1, .33, .55, .76, .92, 1];
+const ks = (get) => curve([[T[0], get(0)], [T[1], get(0)], [T[2], get(1)], [T[3], get(2)], [T[4], get(3)], [T[5], get(4)], [T[6], get(4)]]);
+const cpx = ks(i => POSE[i].p[0]), cpy = ks(i => POSE[i].p[1]), cpz = ks(i => POSE[i].p[2]);
+const LXM = [2.1, -1.35, 0.5, 3.75, 0.4];  // en celular el objeto va al centro
+const clx = ks(i => POSE[i].l[0]), clxm = ks(i => LXM[i]), cly = ks(i => POSE[i].l[1]), clz = ks(i => POSE[i].l[2]);
+
+let pole, poleMap, chair, neon, jhon, jhonShadow, dust, dustPos, led = [];
+const look = new THREE.Vector3(), lookS = new THREE.Vector3();
+let camBase = new THREE.Vector3();
+
+await document.fonts.load('400 200px "Anton"').catch(() => { });
+await document.fonts.load('800 60px "Manrope"').catch(() => { });
+
+const stage = await createStage(THREE, {
+  canvas: document.getElementById('gl'), fov: 30, near: .1, far: 60, toneMapping: THREE.ACESFilmicToneMapping,
+  async setup({ scene, camera, renderer }) {
+    renderer.toneMappingExposure = .95;
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .35;
+    scene.background = new THREE.Color('#07070a'); scene.fog = new THREE.Fog('#07070a', 9, 26);
+    const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    /* materiales */
+    const brickT = canvasTex(512, 512, brickDraw, [1, 1], aniso);
+    const brickMat = (w, h) => { const t = brickT.clone(); t.needsUpdate = true; t.repeat.set(w / 1.6, h / .96); return new THREE.MeshStandardMaterial({ map: t, roughness: .85, metalness: 0 }); };
+    const chrome = new THREE.MeshStandardMaterial({ color: '#d9dde3', metalness: 1, roughness: .16 });
+    const leather = new THREE.MeshPhysicalMaterial({ color: '#0e0e11', roughness: .38, clearcoat: .7, clearcoatRoughness: .3, sheen: .6, sheenColor: new THREE.Color('#3a3a44') });
+    const matte = (c, r = .7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+    const add = (m) => { scene.add(m); return m; };
+
+    /* suelo de tablero */
+    const checkT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f2efe8'; g.fillRect(0, 0, w, h); g.fillStyle = '#0c0c0f'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2); }, [11, 14], aniso);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 14), new THREE.MeshStandardMaterial({ map: checkT, roughness: .24, metalness: .08, envMapIntensity: .9 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1); add(floor);
+
+    /* paredes */
+    const wall = (w, h, mat, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.y = ry; return add(m); };
+    wall(4, 3.6, brickMat(4, 3.6), -3, 1.8, -3.5);
+    const muralT = canvasTex(2048, 1229, muralDraw, null, aniso);
+    wall(6, 3.6, new THREE.MeshStandardMaterial({ map: muralT, roughness: .8 }), 2, 1.8, -3.5);
+    wall(14, 3.6, brickMat(14, 3.6), -5, 1.8, 1, Math.PI / 2);
+    wall(14, 3.6, new THREE.MeshStandardMaterial({ color: '#15151a', roughness: .6, metalness: .1 }), 5, 1.8, 1, -Math.PI / 2);
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(10, 14), matte('#0b0b0e')); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 3.6, 1); add(ceil);
+    for (const x of [-1.8, 2.2]) { const tb = new THREE.Mesh(new THREE.BoxGeometry(2, .04, .14), new THREE.MeshBasicMaterial({ color: '#fff0d6' })); tb.position.set(x, 3.56, -1.2); add(tb); }
+
+    /* zócalo y moldura */
+    const base = new THREE.Mesh(new THREE.BoxGeometry(10, .12, .06), matte('#0a0a0d')); base.position.set(0, .06, -3.47); add(base);
+
+    /* estación: espejo + mueble */
+    const mirrorGrp = new THREE.Group(); mirrorGrp.position.set(-1.6, 1.75, -3.46); add(mirrorGrp);
+    const frame = new THREE.Mesh(new RoundedBoxGeometry(1.7, 1.7, .08, 3, .03), matte('#0a0a0d', .4)); mirrorGrp.add(frame);
+    const mirror = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshStandardMaterial({ color: '#b9c6d2', metalness: 1, roughness: .05, envMapIntensity: 1.6 })); mirror.position.z = .045; mirrorGrp.add(mirror);
+    for (const [w, h, x, y] of [[1.72, .04, 0, .86], [1.72, .04, 0, -.86], [.04, 1.7, -.86, 0], [.04, 1.7, .86, 0]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(w, h, .03), new THREE.MeshBasicMaterial({ color: '#7cc4ff' })); s.position.set(x, y, .05); mirrorGrp.add(s); }
+    const counter = new THREE.Mesh(new RoundedBoxGeometry(2.4, .9, .55, 3, .02), matte('#3a2416', .55)); counter.position.set(-1.6, .45, -3.18); add(counter);
+    const ctop = new THREE.Mesh(new THREE.BoxGeometry(2.5, .05, .62), new THREE.MeshStandardMaterial({ color: '#0b0b0e', roughness: .25, metalness: .3 })); ctop.position.set(-1.6, .925, -3.17); add(ctop);
+    const under = new THREE.Mesh(new THREE.BoxGeometry(2.3, .035, .03), new THREE.MeshBasicMaterial({ color: '#ffb057' })); under.position.set(-1.6, .1, -2.9); add(under);
+    for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, .17 + rnd() * .1, 14), new THREE.MeshPhysicalMaterial({ color: ['#ce1126', '#f3f0e9', '#002d62', '#0a0a0d'][i % 4], roughness: .2, clearcoat: 1 })); b.position.set(-2.4 + i * .17, 1.04, -3.2); add(b); }
+    const clip = new THREE.Mesh(new RoundedBoxGeometry(.2, .1, .08, 2, .02), matte('#111', .3)); clip.position.set(-.7, .98, -3.1); add(clip);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.4, .05, .22), matte('#3a2416', .5)); shelf.position.set(-3.6, 1.35, -3.38); add(shelf);
+    for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.045, .05, .2, 14), new THREE.MeshPhysicalMaterial({ color: i % 2 ? '#f3f0e9' : '#0a0a0d', roughness: .25, clearcoat: 1 })); b.position.set(-4.1 + i * .22, 1.48, -3.38); add(b); }
+
+    /* letrero de neón */
+    neon = new THREE.Mesh(new THREE.PlaneGeometry(2.1, .525), new THREE.MeshBasicMaterial({ map: glowText('Ponte peluche', '#ff3b52'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    neon.position.set(-3.7, 2.55, -3.46); add(neon);
+    const neon2 = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .4), new THREE.MeshBasicMaterial({ map: glowText('JOHN RD', '#3aa0ff'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    neon2.position.set(-1.6, 2.95, -3.46); add(neon2);
+
+    /* sillón */
+    chair = new THREE.Group(); chair.position.set(-1.6, 0, -1.3); chair.rotation.y = .28; add(chair);
+    const put = (geo, mat, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; chair.add(m); return m; };
+    put(new THREE.CylinderGeometry(.4, .44, .07, 40), chrome, 0, .035, 0);
+    put(new THREE.CylinderGeometry(.11, .15, .42, 28), chrome, 0, .28, 0);
+    put(new THREE.CylinderGeometry(.2, .2, .06, 28), chrome, 0, .5, 0);
+    put(new RoundedBoxGeometry(.7, .18, .68, 5, .07), leather, 0, .62, .02);
+    put(new RoundedBoxGeometry(.66, .95, .17, 5, .07), leather, 0, 1.16, -.3, -.14);
+    put(new RoundedBoxGeometry(.34, .22, .13, 4, .05), leather, 0, 1.78, -.36, -.14);
+    for (const s of [-1, 1]) {
+      put(new RoundedBoxGeometry(.1, .09, .55, 3, .035), leather, s * .43, .9, 0);
+      put(new THREE.CylinderGeometry(.025, .025, .3, 12), chrome, s * .43, .75, -.05);
+    }
+    put(new RoundedBoxGeometry(.5, .05, .32, 3, .02), chrome, 0, .22, .62, .25);
+    put(new THREE.CylinderGeometry(.02, .02, .55, 10), chrome, 0, .4, .42, .5);
+    const pipe = put(new THREE.BoxGeometry(.7, .02, .02), new THREE.MeshBasicMaterial({ color: '#ce1126' }), 0, .545, .36);
+
+    /* poste de barbero */
+    pole = new THREE.Group(); pole.position.set(2.4, 0, .8); add(pole);
+    poleMap = canvasTex(256, 512, poleDraw, [1, 3], aniso);
+    const pp = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; pole.add(m); return m; };
+    pp(new THREE.CylinderGeometry(.26, .3, .12, 40), chrome, .06);
+    pp(new THREE.CylinderGeometry(.19, .22, .16, 40), chrome, .2);
+    pp(new THREE.CylinderGeometry(.145, .145, 1.8, 48), new THREE.MeshStandardMaterial({ map: poleMap, roughness: .25, metalness: 0, emissive: '#ffffff', emissiveMap: poleMap, emissiveIntensity: .22 }), 1.18);
+    pp(new THREE.CylinderGeometry(.16, .16, 1.82, 48), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .16, roughness: .03, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false }), 1.18);
+    pp(new THREE.CylinderGeometry(.2, .17, .16, 40), chrome, 2.16);
+    pp(new THREE.SphereGeometry(.17, 40, 24), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .05, clearcoat: 1, transmission: 0, envMapIntensity: 1.6 }), 2.38);
+
+    /* plantas */
+    const plant = (x, z, s) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); add(g);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(.2, .15, .34, 20), matte('#18181c', .5)); pot.position.y = .17; g.add(pot);
+      for (let i = 0; i < 11; i++) {
+        const h = .7 + rnd() * .8, a = rnd() * 6.28, d = .04 + rnd() * .08;
+        const leaf = new THREE.Mesh(new THREE.ConeGeometry(.07, h, 5), new THREE.MeshStandardMaterial({ color: i % 3 ? '#2d6a3a' : '#3c7d46', roughness: .55 }));
+        leaf.scale.z = .22; leaf.position.set(Math.cos(a) * d, .3 + h / 2, Math.sin(a) * d); leaf.rotation.set(Math.sin(a) * .16, a, -Math.cos(a) * .16); g.add(leaf);
+      }
+    };
+    plant(-4.4, -3.05, 1.2); plant(4.4, -3.0, 1.3); plant(-4.4, -.4, 1.0); plant(-.4, -3.1, .8);
+
+    /* Jhon */
+    const jt = await new THREE.TextureLoader().loadAsync('img/jhon-cuerpo.png'); jt.colorSpace = THREE.SRGBColorSpace; jt.anisotropy = aniso;
+    const H = 1.78, W = H * (jt.image.width / jt.image.height);
+    jhon = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: jt, transparent: true, alphaTest: .05, opacity: 0, color: '#e6e3ee' }));
+    jhon.position.set(3.7, H / 2, -1.7); add(jhon);
+    jhonShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .55), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: 0 }));
+    jhonShadow.rotation.x = -Math.PI / 2; jhonShadow.position.set(3.7, .012, -1.7); add(jhonShadow);
+
+    /* polvo en el aire */
+    const N = 160; dustPos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { dustPos[i * 3] = (rnd() - .5) * 9; dustPos[i * 3 + 1] = rnd() * 3.4; dustPos[i * 3 + 2] = -3 + rnd() * 9; }
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    dust = new THREE.Points(dg, new THREE.PointsMaterial({ map: dotTex(), size: .09, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending, color: '#ffd9a0' })); add(dust);
+
+    /* luces */
+    scene.add(new THREE.HemisphereLight('#8a90b8', '#2a1a12', .35));
+    const L = (c, i, x, y, z, d = 2) => { const l = new THREE.PointLight(c, i, 0, d); l.position.set(x, y, z); scene.add(l); return l; };
+    L('#ffe2b8', 34, -1.2, 3.2, -.4);          // cálida sobre el sillón
+    L('#ffffff', 15, .4, 3.1, 3.4);            // de frente
+    L('#3aa0ff', 16, -1.6, 2.4, -2.6);         // espejo
+    L('#ff2a3d', 4, 2.4, 1.4, 1.7);            // poste
+    L('#ffffff', 8, 2.0, 3.2, -.6);           // mural
+    L('#ffb057', 6, -1.6, .3, -2.7);           // luz bajo el mueble
+    L('#ff4a5c', 5, -3.7, 2.2, -2.9);          // neón
+  },
+  resize({ portrait, camera }) { camera.fov = portrait ? 46 : 30; camera.updateProjectionMatrix(); },
+  frame({ dt, time, pointer, reduced, camera }) {
+    const p = sp.update(dt, reduced);
+    const px = cpx(p), py = cpy(p), pz = cpz(p);
+    camera.position.set(px + pointer.x * .18, py - pointer.y * .1, pz);
+    look.set((innerWidth <= 900 ? clxm(p) : clx(p)) + pointer.x * .12, cly(p) - pointer.y * .06, clz(p));
+    camera.lookAt(look);
+    const t = reduced ? 0 : time;
+    if (poleMap) poleMap.offset.y = -t * .12;
+    if (chair) chair.rotation.y = .28 + Math.sin(t * .5) * .12;
+    if (neon) neon.material.opacity = .92 + Math.sin(t * 7) * .04 + (Math.sin(t * 1.3) > .985 ? -.4 : 0);
+    if (jhon) { const jo = Math.min(1, Math.max(0, (p - .5) / .1)); jhon.material.opacity = jo; jhon.visible = jo > .01; jhonShadow.material.opacity = jo; jhon.rotation.y = Math.atan2(camera.position.x - jhon.position.x, camera.position.z - jhon.position.z); jhon.rotation.z = Math.sin(t * .9) * .012; }
+    if (dust && !reduced) { const a = dust.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = dustPos[i * 3 + 1] + dt * .03; if (y > 3.4) y = 0; dustPos[i * 3 + 1] = y; dustPos[i * 3] += Math.sin(t * .3 + i) * dt * .02; } a.needsUpdate = true; }
+    /* textos */
+    let act = 0;
+    moments.forEach((m, i) => {
+      const o = win(p, WIN[i]); m.style.opacity = o;
+      const sh = (1 - o) * 26;
+      m.style.transform = m.classList.contains('c') ? `translate(-50%,${sh}px)` : (innerWidth <= 900 ? `translateY(${sh}px)` : `translateY(calc(-44% + ${sh}px))`);
+      m.classList.toggle('on', o > .6); if (o > .5) act = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i === act));
+    hint.style.opacity = p < .03 ? 1 : 0;
+  }
+});
+if (!stage) document.documentElement.classList.add('no-3d');
+
+</script>
+</body>
+</html>
